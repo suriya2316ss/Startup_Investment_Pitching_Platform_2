@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ investor.name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="detail-page">
+        <h2>{{ investor.name }}</h2>
+        {% if investor.company_name %}
+        <p class="subtitle">{{ investor.company_name }}</p>
+        {% endif %}
+        
+        <div class="detail-section">
+            <h3>About</h3>
+            <p>{{ investor.description }}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3>Investment Focus</h3>
+            <p>{{ investor.investment_focus }}</p>
+        </div>
+        
+        <div class="detail-section">
+            <h3>Contact Information</h3>
+            <p><strong>Email:</strong> {{ investor.contact_email }}</p>
+            {% if investor.mobile %}
+            <p><strong>Mobile:</strong> {{ investor.mobile }}</p>
+            {% endif %}
+            {% if investor.linkedin_id %}
+            <p><strong>LinkedIn:</strong> <a href="{{ investor.linkedin_id }}" target="_blank">{{ investor.linkedin_id }}</a></p>
+            {% endif %}
+            {% if investor.github %}
+            <p><strong>GitHub:</strong> <a href="{{ investor.github }}" target="_blank">{{ investor.github }}</a></p>
+            {% endif %}
+        </div>
+        
+        <div class="detail-actions">
+            <a href="{% url 'startups:investor_list' %}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+

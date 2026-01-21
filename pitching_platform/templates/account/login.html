@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load socialaccount %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-page">
+        <h2>Login to Your Account</h2>
+        
+        <div class="social-login">
+            <h3>Login with Social Media</h3>
+            <div class="social-buttons">
+                <a href="{% provider_login_url 'google' %}" class="btn btn-social google">
+                    Login with Google
+                </a>
+                <a href="{% provider_login_url 'facebook' %}" class="btn btn-social facebook">
+                    Login with Facebook
+                </a>
+                <a href="{% provider_login_url 'linkedin_oauth2' %}" class="btn btn-social linkedin">
+                    Login with LinkedIn
+                </a>
+                <a href="{% provider_login_url 'instagram' %}" class="btn btn-social instagram">
+                    Login with Instagram
+                </a>
+            </div>
+        </div>
+        
+        <div class="divider">
+            <span>OR</span>
+        </div>
+        
+        <form method="post" action="{% url 'account_login' %}" class="login-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="alert alert-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+            
+            <div class="form-group">
+                <label for="id_login">Email</label>
+                <input type="email" name="login" id="id_login" required autofocus>
+            </div>
+            
+            <div class="form-group">
+                <label for="id_password">Password</label>
+                <input type="password" name="password" id="id_password" required>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" name="remember"> Remember me
+                </label>
+            </div>
+            
+            {% if redirect_field_value %}
+                <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+            {% endif %}
+            
+            <button type="submit" class="btn btn-primary">Login</button>
+            <p style="margin-top: 1rem;">
+                Don't have an account? <a href="{% url 'account_signup' %}">Sign up</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<style>
+.social-login {
+    margin-bottom: 2rem;
+}
+
+.social-login h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+}
+
+.social-buttons {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.btn-social {
+    width: 100%;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: block;
+}
+
+.btn-social:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    opacity: 0.9;
+}
+
+.btn-social.google {
+    background-color: #db4437;
+}
+
+.btn-social.facebook {
+    background-color: #4267B2;
+}
+
+.btn-social.linkedin {
+    background-color: #0077b5;
+}
+
+.btn-social.instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.divider {
+    text-align: center;
+    margin: 2rem 0;
+    position: relative;
+}
+
+.divider:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.divider span {
+    background: white;
+    padding: 0 1rem;
+    position: relative;
+    color: var(--text-color);
+}
+</style>
+{% endblock %}

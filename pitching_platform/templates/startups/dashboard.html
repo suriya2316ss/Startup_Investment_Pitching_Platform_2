@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Startup Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <h1>Welcome, {{ startup.company_name }}!</h1>
+        <a href="{% url 'startups:post_idea' %}" class="btn btn-primary">Post New Idea</a>
+    </div>
+    
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3>{{ ideas.count }}</h3>
+            <p>Ideas Posted</p>
+        </div>
+    </div>
+    
+    <div class="ideas-section">
+        <h2>Your Ideas</h2>
+        {% if ideas %}
+        <div class="ideas-list">
+            {% for idea in ideas %}
+            <div class="idea-card">
+                <h3>{{ idea.title }}</h3>
+                <p class="idea-industry">{{ idea.get_industry_display }}</p>
+                <p class="idea-funding">Funding Needed: ${{ idea.funding_needed|floatformat:2 }}</p>
+                <p class="idea-description">{{ idea.description|truncatewords:30 }}</p>
+                <p class="idea-date">Posted: {{ idea.created_at|date:"M d, Y" }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>You haven't posted any ideas yet. <a href="{% url 'startups:post_idea' %}">Post your first idea!</a></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+
+

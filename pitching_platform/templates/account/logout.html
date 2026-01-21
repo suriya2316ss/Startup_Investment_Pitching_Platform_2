@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Out{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="logout-page">
+        <div class="logout-icon">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17 16L21 12M21 12L17 8M21 12H7M13 16C13 17.6569 11.6569 19 10 19H6C4.34315 19 3 17.6569 3 16V8C3 6.34315 4.34315 5 6 5H10C11.6569 5 13 6.34315 13 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        
+        <h2>Sign Out</h2>
+        <p class="logout-message">Are you sure you want to sign out?</p>
+        
+        <form method="post" action="{% url 'account_logout' %}" class="logout-form">
+            {% csrf_token %}
+            {% if redirect_field_value %}
+                <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+            {% endif %}
+            
+            <div class="logout-actions">
+                <button type="submit" class="btn btn-primary btn-logout">
+                    <span>Yes, Sign Out</span>
+                </button>
+                <a href="{% url 'core:home' %}" class="btn btn-secondary btn-cancel">
+                    Cancel
+                </a>
+            </div>
+        </form>
+        
+        <div class="logout-info">
+            <p>You'll need to sign in again to access your account.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+

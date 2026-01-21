@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Startup Investment Platform{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <h1>Bridge the Gap Between Startups and Investors</h1>
+        <p class="hero-subtitle">Connect innovative startups with the right investors.</p>
+        {% if not user.is_authenticated %}
+        <div class="hero-buttons">
+            <a href="{% url 'account_signup' %}" class="btn btn-primary">Get Started</a>
+            <a href="{% url 'account_login' %}" class="btn btn-secondary">Login</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container">
+    <section class="features-section">
+        <h2>How It Works</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>For Startups</h3>
+                <p>Post your innovative ideas and connect with potential investors</p>
+            </div>
+            <div class="feature-card">
+                <h3>For Investors</h3>
+                <p>Discover promising startups and investment opportunities</p>
+            </div>
+            <div class="feature-card">
+                <h3>Secure Platform</h3>
+                <p>Safe and secure environment for all transactions</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="startups-preview">
+        <h2>Featured Startups</h2>
+        <div class="startups-grid">
+            {% for startup in startups %}
+            <div class="startup-card">
+                <h3>{{ startup.company_name }}</h3>
+                <p class="startup-description">{{ startup.description|truncatewords:20 }}</p>
+            </div>
+            {% empty %}
+            <p>No startups available yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="investors-preview">
+        <h2>Featured Investors</h2>
+        <div class="investors-grid">
+            {% for investor in investors %}
+            <div class="investor-card">
+                <h3>{{ investor.name }}</h3>
+                {% if investor.company_name %}
+                <p class="investor-company">{{ investor.company_name }}</p>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p>No investors available yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
+

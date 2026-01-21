@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Investor Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <h1>Welcome, {{ investor.name }}!</h1>
+        <a href="{% url 'investors:startup_list' %}" class="btn btn-primary">Browse Startups</a>
+    </div>
+    
+    <div class="recent-ideas">
+        <h2>Recent Startup Ideas</h2>
+        {% if ideas %}
+        <div class="ideas-list">
+            {% for idea in ideas %}
+            <div class="idea-card">
+                <h3>{{ idea.title }}</h3>
+                <p class="idea-company">by {{ idea.startup.company_name }}</p>
+                <p class="idea-industry">{{ idea.get_industry_display }}</p>
+                <p class="idea-funding">Funding Needed: ${{ idea.funding_needed|floatformat:2 }}</p>
+                <p class="idea-description">{{ idea.description|truncatewords:30 }}</p>
+                <a href="{% url 'investors:idea_detail' idea.id %}" class="btn btn-sm">View Details</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No startup ideas available yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+
+

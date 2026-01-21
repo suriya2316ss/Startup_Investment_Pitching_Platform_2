@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Select Your Role{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="role-selection">
+        <h2>Select Your Role</h2>
+        <p>Choose how you want to use the platform</p>
+        
+        <form method="post" class="role-form">
+            {% csrf_token %}
+            <div class="role-options">
+                <label class="role-option">
+                    <input type="radio" name="role" value="startup" required>
+                    <div class="role-card">
+                        <h3>Startup</h3>
+                        <p>Post your ideas and connect with investors</p>
+                        <span class="role-badge">Paid Portal</span>
+                    </div>
+                </label>
+                
+                <label class="role-option">
+                    <input type="radio" name="role" value="investor" required>
+                    <div class="role-card">
+                        <h3>Investor</h3>
+                        <p>Browse startups and find investment opportunities</p>
+                        <span class="role-badge">Paid Portal</span>
+                    </div>
+                </label>
+                
+                <label class="role-option">
+                    <input type="radio" name="role" value="visitor" required>
+                    <div class="role-card">
+                        <h3>Visitor</h3>
+                        <p>Browse basic information only</p>
+                        <span class="role-badge">Free</span>
+                    </div>
+                </label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Continue</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+
+

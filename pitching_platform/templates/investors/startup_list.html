@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Startup Ideas{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="list-header">
+        <h2>Startup Ideas</h2>
+        <form method="get" class="filter-form">
+            <input type="text" name="search" placeholder="Search..." value="{{ search_query }}">
+            <select name="industry">
+                <option value="">All Industries</option>
+                {% for value, label in industries %}
+                <option value="{{ value }}" {% if industry_filter == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm">Filter</button>
+        </form>
+    </div>
+    
+    <div class="ideas-list">
+        {% for idea in ideas %}
+        <div class="idea-card">
+            <h3>{{ idea.title }}</h3>
+            <p class="idea-company">by {{ idea.startup.company_name }}</p>
+            <p class="idea-industry">{{ idea.get_industry_display }}</p>
+            <p class="idea-funding">Funding Needed: ${{ idea.funding_needed|floatformat:2 }}</p>
+            <p class="idea-description">{{ idea.description|truncatewords:40 }}</p>
+            <p class="idea-date">Posted: {{ idea.created_at|date:"M d, Y" }}</p>
+            <a href="{% url 'investors:idea_detail' idea.id %}" class="btn btn-sm">View Details</a>
+        </div>
+        {% empty %}
+        <p>No startup ideas found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+
+

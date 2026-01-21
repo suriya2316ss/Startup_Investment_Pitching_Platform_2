@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="profile-page">
+        <h2>Your Profile</h2>
+        
+        <div class="profile-info">
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Role:</strong> {{ user.get_role_display }}</p>
+            <p><strong>Payment Status:</strong> 
+                {% if user.is_paid_user %}
+                    <span class="badge-success">Active</span>
+                {% else %}
+                    <span class="badge-warning">Inactive</span>
+                    <a href="{% url 'payments:subscription' %}" class="btn btn-sm">Subscribe</a>
+                {% endif %}
+            </p>
+        </div>
+        
+        {% if startup_profile %}
+        <div class="profile-details">
+            <h3>Startup Profile</h3>
+            <p><strong>Company:</strong> {{ startup_profile.company_name }}</p>
+            <p><strong>Description:</strong> {{ startup_profile.description }}</p>
+            <p><strong>Contact:</strong> {{ startup_profile.contact_email }}</p>
+            {% if startup_profile.mobile %}<p><strong>Mobile:</strong> {{ startup_profile.mobile }}</p>{% endif %}
+            {% if startup_profile.linkedin_id %}<p><strong>LinkedIn:</strong> <a href="{{ startup_profile.linkedin_id }}" target="_blank">View Profile</a></p>{% endif %}
+            {% if startup_profile.github %}<p><strong>GitHub:</strong> <a href="{{ startup_profile.github }}" target="_blank">View Profile</a></p>{% endif %}
+        </div>
+        {% endif %}
+        
+        {% if investor_profile %}
+        <div class="profile-details">
+            <h3>Investor Profile</h3>
+            <p><strong>Name:</strong> {{ investor_profile.name }}</p>
+            {% if investor_profile.company_name %}<p><strong>Company:</strong> {{ investor_profile.company_name }}</p>{% endif %}
+            <p><strong>Description:</strong> {{ investor_profile.description }}</p>
+            <p><strong>Contact:</strong> {{ investor_profile.contact_email }}</p>
+            {% if investor_profile.mobile %}<p><strong>Mobile:</strong> {{ investor_profile.mobile }}</p>{% endif %}
+            {% if investor_profile.linkedin_id %}<p><strong>LinkedIn:</strong> <a href="{{ investor_profile.linkedin_id }}" target="_blank">View Profile</a></p>{% endif %}
+            {% if investor_profile.github %}<p><strong>GitHub:</strong> <a href="{{ investor_profile.github }}" target="_blank">View Profile</a></p>{% endif %}
+            <p><strong>Investment Focus:</strong> {{ investor_profile.investment_focus }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+
+

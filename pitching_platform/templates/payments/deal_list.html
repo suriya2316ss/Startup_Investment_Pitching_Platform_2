@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Investment Deals{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Investment Deals</h2>
+    
+    <div class="deals-list">
+        {% for deal in deals %}
+        <div class="deal-card">
+            <h3>{{ deal.startup.company_name }} - {{ deal.investor.name }}</h3>
+            <div class="deal-info">
+                <p><strong>Investment Amount:</strong> ${{ deal.investment_amount|floatformat:2 }}</p>
+                <p><strong>Commission:</strong> ${{ deal.commission_amount|floatformat:2 }}</p>
+                <p><strong>Platform Commission:</strong> ${{ deal.platform_commission|floatformat:2 }}</p>
+                <p><strong>Investor Commission:</strong> ${{ deal.investor_commission|floatformat:2 }}</p>
+                <p><strong>Status:</strong> <span class="badge">{{ deal.get_status_display }}</span></p>
+                <p><strong>Date:</strong> {{ deal.created_at|date:"M d, Y" }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p>No investment deals recorded yet.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.deals-list {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.deal-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow);
+}
+
+.deal-info {
+    margin-top: 1rem;
+}
+
+.deal-info p {
+    margin: 0.5rem 0;
+}
+</style>
+{% endblock %}
+
+
+

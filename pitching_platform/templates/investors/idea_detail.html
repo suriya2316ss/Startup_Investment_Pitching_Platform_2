@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ idea.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="detail-page">
+        <h2>{{ idea.title }}</h2>
+        <p class="subtitle">by {{ startup.company_name }}</p>
+        
+        <div class="idea-meta">
+            <span class="badge">{{ idea.get_industry_display }}</span>
+            <span class="badge">${{ idea.funding_needed|floatformat:2 }} needed</span>
+        </div>
+        
+        <div class="detail-section">
+            <h3>Description</h3>
+            <p>{{ idea.description }}</p>
+        </div>
+        
+        {% if idea.contact_details %}
+        <div class="detail-section">
+            <h3>Additional Contact Details</h3>
+            <p>{{ idea.contact_details }}</p>
+        </div>
+        {% endif %}
+        
+        <div class="detail-section">
+            <h3>Startup Contact Information</h3>
+            <p><strong>Email:</strong> {{ startup.contact_email }}</p>
+            {% if startup.mobile %}
+            <p><strong>Mobile:</strong> {{ startup.mobile }}</p>
+            {% endif %}
+            {% if startup.linkedin_id %}
+            <p><strong>LinkedIn:</strong> <a href="{{ startup.linkedin_id }}" target="_blank">{{ startup.linkedin_id }}</a></p>
+            {% endif %}
+            {% if startup.github %}
+            <p><strong>GitHub:</strong> <a href="{{ startup.github }}" target="_blank">{{ startup.github }}</a></p>
+            {% endif %}
+        </div>
+        
+        <div class="detail-section">
+            <h3>About {{ startup.company_name }}</h3>
+            <p>{{ startup.description }}</p>
+        </div>
+        
+        <div class="detail-actions">
+            <a href="{% url 'investors:startup_list' %}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+

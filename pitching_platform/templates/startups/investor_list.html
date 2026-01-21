@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Investors{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="list-header">
+        <h2>Available Investors</h2>
+        <form method="get" class="search-form">
+            <input type="text" name="search" placeholder="Search investors..." value="{{ search_query }}">
+            <button type="submit" class="btn btn-sm">Search</button>
+        </form>
+    </div>
+    
+    <div class="investors-list">
+        {% for investor in investors %}
+        <div class="investor-card">
+            <h3>{{ investor.name }}</h3>
+            {% if investor.company_name %}
+            <p class="investor-company">{{ investor.company_name }}</p>
+            {% endif %}
+            <p class="investor-description">{{ investor.description|truncatewords:30 }}</p>
+            <p class="investor-focus"><strong>Focus:</strong> {{ investor.investment_focus|truncatewords:15 }}</p>
+            <div class="investor-contact">
+                <p><strong>Email:</strong> {{ investor.contact_email }}</p>
+                {% if investor.mobile %}<p><strong>Mobile:</strong> {{ investor.mobile }}</p>{% endif %}
+                {% if investor.linkedin_id %}<p><strong>LinkedIn:</strong> <a href="{{ investor.linkedin_id }}" target="_blank">View Profile</a></p>{% endif %}
+                {% if investor.github %}<p><strong>GitHub:</strong> <a href="{{ investor.github }}" target="_blank">View Profile</a></p>{% endif %}
+            </div>
+            <a href="{% url 'startups:investor_detail' investor.id %}" class="btn btn-sm">View Details</a>
+        </div>
+        {% empty %}
+        <p>No investors found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+
+
